@@ -1,0 +1,21 @@
+{
+  "name": "toolmaker-skills",
+  "version": "0.1.0",
+  "description": "Skills for managing products, features, requirements, system design, testcases, defects, tasks and documents through the toolmaker-agent MCP server.",
+  "author": {
+    "name": "PHCP Technologies",
+    "url": "https://toolmaker.io"
+  },
+  "homepage": "https://github.com/phcp-tech/toolmaker-skills",
+  "repository": "https://github.com/phcp-tech/toolmaker-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "toolmaker",
+    "requirements",
+    "system-design",
+    "uml",
+    "testcases",
+    "mcp"
+  ],
+  "skills": "./skills/"
+}

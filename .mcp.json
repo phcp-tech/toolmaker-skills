@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "toolmaker-agent": {
+      "type": "http",
+      "url": "http://127.0.0.1:28080/agtapi/v2/mcp"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "toolmaker",
+  "owner": {
+    "name": "PHCP Technologies",
+    "url": "https://toolmaker.io"
+  },
+  "description": "toolmaker-agent skills as an installable plugin.",
+  "plugins": [
+    {
+      "name": "toolmaker-skills",
+      "source": "./",
+      "description": "Skills for the toolmaker-agent MCP server: requirements, design, tests, defects, tasks, documents.",
+      "category": "productivity",
+      "keywords": [
+        "toolmaker",
+        "requirements",
+        "mcp"
+      ]
+    }
+  ]
+}
