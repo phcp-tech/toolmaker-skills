@@ -16,7 +16,7 @@ Read the toolmaker basics skill first (skip if already read in this session). A 
 | `content` | required | yes, needs revision | Task description, Markdown |
 | `kind` | required | yes | See table |
 | `importance` | optional | yes | `high` / `medium` / `low` (重要性) |
-| `emergency` | optional | yes | Urgency: `high` / `medium` / `low` (紧急程度) |
+| `urgency` | optional | yes | `high` / `medium` / `low` (紧急程度) |
 | `reqOid` | optional | yes | Linked requirement |
 | `parentOid` | optional | yes | Parent task; set it to make a subtask |
 | `assignee` | optional | yes | Free-text name, ≤50 chars, not checked against any user list |
@@ -52,7 +52,7 @@ Setting `done`, `archived` or `cancel` records the close time; moving back to an
 | 3–4 | medium |
 | 1–2 | low |
 
-If either value is missing, priority is empty. When the user says "set priority to high", set `importance` and `emergency` so the product reaches the target - e.g. both `high`, or `high` + `medium`.
+If either value is missing, priority is empty. When the user says "set priority to high", set `importance` and `urgency` so the product reaches the target - e.g. both `high`, or `high` + `medium`.
 
 ## Tools
 

@@ -36,7 +36,7 @@ These skills use short tool names such as `create_product`. Your agent shows eac
 
 If no toolmaker-agent tools are available, or a call fails to connect, the MCP server is not connected. Tell the user to:
 
-1. Start toolmaker-agent v0.1.6 or later (default port 28080).
+1. Start toolmaker-agent v0.1.7 or later (default port 28080).
 2. Register the MCP server, unless the toolmaker plugin already did. The URL is `http://127.0.0.1:28080/agtapi/v2/mcp` (streamable HTTP):
    - Claude Code: `claude mcp add --transport http toolmaker-agent http://127.0.0.1:28080/agtapi/v2/mcp`
    - Codex: `codex mcp add toolmaker-agent --url http://127.0.0.1:28080/agtapi/v2/mcp`

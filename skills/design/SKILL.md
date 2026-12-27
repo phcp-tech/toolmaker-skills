@@ -40,12 +40,21 @@ Any kind may go under any view. Use the view the user names; otherwise infer it 
 | `flowchart` | 流程图 | `flowchart TD` (or LR, ...) |
 | `classdiagram` | 类图 | `classDiagram` |
 | `sequencediagram` | 顺序图 | `sequenceDiagram` |
-| `statediagram` | 状态图 | `stateDiagram-v2` |
-| `architecturediagram` | 架构图 | `architecture-beta` |
+| `statediagram` | 状态图 | `stateDiagram` |
+| `architecturediagram` | 架构图 | `architecture` |
 | `erdiagram` | ER 图 | `erDiagram` |
-| `usecasediagram` | 用例图 | `usecase-beta` |
+| `usecasediagram` | 用例图 | `usecase` |
 
-The first keyword of `dsl` must match `kind`. Before writing `architecture-beta` or `usecase-beta`, read [references/mermaid-dsl.md](references/mermaid-dsl.md): both syntaxes are easy to get wrong, and the server doesn't validate them - errors show up only when the UI renders the diagram. If the mermaid-usecase-beta-syntax skill is available, read it too for use case diagrams.
+The first keyword of `dsl` must match `kind`. Existing diagrams may start with the older `stateDiagram-v2`, `architecture-beta` or `usecase-beta`; they render the same, so don't change them just for the name. Before writing any `dsl`, read the section for that kind in [references/mermaid-dsl.md](references/mermaid-dsl.md). The server doesn't validate `dsl` - errors show up only when the UI renders the diagram.
+
+### Companion skill (optional)
+
+toolmaker-agent renders diagrams with Mermaid 13. The third-party `mermaid` skill (https://github.com/WH-2099/mermaid-skill) holds the full Mermaid 13 syntax and can validate a script without a browser. It is not part of this package.
+
+- **Available:** read its reference file for the kind you draw, and validate `dsl` with its script before you save it. The rules on this page win: use the keywords in the kind table, pass `dsl` without the code fence, and leave out `config:` frontmatter (the UI sets the theme).
+- **Not available:** when the user asks for a diagram, tell them once per session that they can install it, with the command for their agent. Don't install it yourself. Continue with [references/mermaid-dsl.md](references/mermaid-dsl.md); don't wait for an answer.
+  - Claude Code: `claude plugin marketplace add WH-2099/mermaid-skill`, then `claude plugin install mermaid@mermaid-skill`
+  - Other agents: `npx skills add WH-2099/mermaid-skill`
 
 ### Tools
 

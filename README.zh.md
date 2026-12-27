@@ -27,7 +27,7 @@ skill 正文用英文编写。每个 skill 的 description 里带有中文触发
 
 ## 前提条件
 
-toolmaker-agent 已启动（默认端口 28080），版本为 v0.1.6 或更高。MCP 地址是 `http://127.0.0.1:28080/agtapi/v2/mcp`。
+toolmaker-agent 已启动（默认端口 28080），版本为 v0.1.7 或更高。MCP 地址是 `http://127.0.0.1:28080/agtapi/v2/mcp`。
 
 ## 安装
 
@@ -90,6 +90,19 @@ npx skills update -g   # 用户级 skill
 
 运行 `npx skills list` 查看已安装的 skill。
 
+### 推荐搭配：mermaid-skill
+
+`design` skill 只包含 toolmaker-agent 用到的图类型。如果需要完整的 Mermaid 13 语法和脚本校验，请再安装 [mermaid-skill](https://github.com/WH-2099/mermaid-skill)。它是第三方 skill，本仓库不包含，需要自行安装：
+
+```
+# Claude Code
+claude plugin marketplace add WH-2099/mermaid-skill
+claude plugin install mermaid@mermaid-skill
+
+# 其他 agent
+npx skills add WH-2099/mermaid-skill
+```
+
 ## 使用
 
 直接用自然语言描述任务。agent 按 skill 的 description 自动选用对应的 skill。例如：
@@ -111,7 +124,7 @@ npx skills update -g   # 用户级 skill
 - **批量创建先列计划。** 一次要建 5 个以上实体时，skill 先给出计划表，你同意后再创建。
 - **改正文需要 revision。** 版本冲突时，skill 重新读取最新正文，再重新应用改动，不覆盖别人的修改。
 - **MCP 不能清空字段。** 传空字符串或 0 都视为"不修改"。要清空 tag、负责人或解除关联，请在 Web 界面操作。
-- **未配置语义检索时**，`semantic_search` 会报错，skill 改用列表工具查重。
+- **未配置语义搜索时**，`semantic_search` 会报错，skill 改用列表工具查重。
 
 ## 目录结构
 
@@ -130,7 +143,7 @@ toolmaker-skills/
 │   ├── requirement/SKILL.md
 │   ├── design/
 │   │   ├── SKILL.md
-│   │   └── references/mermaid-dsl.md   # architecture-beta、usecase-beta 等易错语法
+│   │   └── references/mermaid-dsl.md   # 各图类型的 Mermaid 语法和易错点
 │   ├── testcase/SKILL.md
 │   ├── defect/SKILL.md
 │   ├── task/SKILL.md
