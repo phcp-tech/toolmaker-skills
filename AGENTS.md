@@ -14,7 +14,8 @@ The repo layout is in the README.
 - **Refer to other skills as "the toolmaker <name> skill"**, never by bare name. Short names like `task` or `document` can collide with other installed skills in agents without namespaces.
 - **Use short MCP tool names** (`create_product`). The full name depends on the agent and the install method; `skills/basics` explains this.
 - **Facts come from the running toolmaker-agent MCP server**, not from memory: tool descriptions, enum values, Chinese UI labels and delete guards. Verify a behaviour with a real tool call before writing it into a skill. When an MCP tool is added, add it to the tool table of its entity skill.
-- **Versions:** keep `version` the same in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. The README states the minimum toolmaker-agent version (currently v0.1.6); update it when a skill depends on a newer backend. To release: bump both versions, run `claude plugin validate .`, then `claude plugin tag .`.
+- **Mermaid:** the rules in `skills/design/references/mermaid-dsl.md` target the Mermaid version in toolmaker-agent (13). Render each example again when that version changes. `WH-2099/mermaid-skill` is only recommended to users; don't copy it into this repo.
+- **Versions:** keep `version` the same in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. The README states the minimum toolmaker-agent version (currently v0.1.7); update it when a skill depends on a newer backend. To release: bump both versions, run `claude plugin validate .`, then `claude plugin tag .`.
 - **Before finishing a change**, run `claude plugin validate .`. It must pass (the missing icon and privacy-URL warnings are known).
 - **MCP writes real data.** When you test a skill, ask the owner which product may receive test data. Never delete toolmaker data without the owner's confirmation.
 - Do not commit or push unless asked.

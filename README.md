@@ -27,7 +27,7 @@ In Claude Code the skills appear as `toolmaker-skills:basics`, `toolmaker-skills
 
 ## Prerequisites
 
-toolmaker-agent v0.1.6 or later is running (default port 28080). Its MCP server is at `http://127.0.0.1:28080/agtapi/v2/mcp`.
+toolmaker-agent v0.1.7 or later is running (default port 28080). Its MCP server is at `http://127.0.0.1:28080/agtapi/v2/mcp`.
 
 ## Installation
 
@@ -90,6 +90,19 @@ npx skills update -g   # user-level skills
 
 `npx skills list` shows the installed skills.
 
+### Recommended companion: mermaid-skill
+
+The `design` skill covers the diagram kinds toolmaker-agent uses. For the full Mermaid 13 syntax and script validation, install [mermaid-skill](https://github.com/WH-2099/mermaid-skill) as well. It is a third-party skill, not included here; install it yourself:
+
+```
+# Claude Code
+claude plugin marketplace add WH-2099/mermaid-skill
+claude plugin install mermaid@mermaid-skill
+
+# other agents
+npx skills add WH-2099/mermaid-skill
+```
+
 ## Usage
 
 Describe the task in plain language. The agent picks the skills by their descriptions. For example:
@@ -130,7 +143,7 @@ toolmaker-skills/
 │   ├── requirement/SKILL.md
 │   ├── design/
 │   │   ├── SKILL.md
-│   │   └── references/mermaid-dsl.md   # pitfalls of architecture-beta, usecase-beta and more
+│   │   └── references/mermaid-dsl.md   # Mermaid syntax and pitfalls per diagram kind
 │   ├── testcase/SKILL.md
 │   ├── defect/SKILL.md
 │   ├── task/SKILL.md
