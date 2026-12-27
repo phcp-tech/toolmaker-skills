@@ -40,7 +40,14 @@ claude plugin install toolmaker-skills@toolmaker
 
 plugin 会自动注册 toolmaker-agent 的 MCP 服务。如果以前手动注册过，请删掉手动注册的那条（`claude mcp remove toolmaker-agent`），避免工具出现两遍。打开新会话，用 `/skills` 确认 10 个 skill 都已加载。
 
-更新：`claude plugin update toolmaker-skills@toolmaker`
+更新：
+
+```
+claude plugin marketplace update toolmaker
+claude plugin update toolmaker-skills@toolmaker
+```
+
+然后打开新会话，新版本才会生效。
 
 ### Codex
 

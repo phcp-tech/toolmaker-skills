@@ -40,7 +40,14 @@ claude plugin install toolmaker-skills@toolmaker
 
 The plugin registers the toolmaker-agent MCP server for you. If you registered it by hand before, remove that entry (`claude mcp remove toolmaker-agent`) so the tools are not listed twice. Start a new session and run `/skills` to check that the 10 skills are loaded.
 
-Update: `claude plugin update toolmaker-skills@toolmaker`
+Update:
+
+```
+claude plugin marketplace update toolmaker
+claude plugin update toolmaker-skills@toolmaker
+```
+
+Then start a new session to load the new version.
 
 ### Codex
 
